@@ -12,4 +12,9 @@ export abstract class BasePage {
   async acceptCookies(): Promise<void> {
     await this.acceptCookiesButton.click();
   }
+
+  // Waits only for the page's HTML, not for every ad/analytics script ("load"), which can hang on this site
+  protected async waitForPage(urlPattern: RegExp): Promise<void> {
+    await this.page.waitForURL(urlPattern, { waitUntil: 'domcontentloaded' });
+  }
 }

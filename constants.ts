@@ -7,7 +7,7 @@ export const URL_PATTERNS = {
   jobsSite: /jobs\.ikea\.com/,
   searchResults: /search-jobs/,
   jobDetails: /\/job\//,
-};
+  };
 
 export const JOB_ALERT = {
   category: 'Business Development',

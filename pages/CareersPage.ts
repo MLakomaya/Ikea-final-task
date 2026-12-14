@@ -12,6 +12,6 @@ export class CareersPage extends BasePage {
 
   async exploreAvailableJobs(): Promise<void> {
     await this.exploreJobsLink.click();
-    await this.page.waitForURL(URL_PATTERNS.jobsSite);
+    await this.waitForPage(URL_PATTERNS.jobsSite);
   }
 }

@@ -39,7 +39,7 @@ export class JobsHomePage extends BasePage {
   async searchFor(keyword: string): Promise<void> {
     await this.keywordInput.fill(keyword);
     await this.searchJobsButton.click();
-    await this.page.waitForURL(URL_PATTERNS.searchResults);
+    await this.waitForPage(URL_PATTERNS.searchResults);
   }
 
   async enterSubscriptionEmail(email: string): Promise<void> {

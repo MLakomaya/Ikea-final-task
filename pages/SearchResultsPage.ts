@@ -20,7 +20,7 @@ export class SearchResultsPage extends BasePage {
 
   async openFirstJobWithTitle(keyword: string): Promise<void> {
     await this.jobTitles.filter({ hasText: new RegExp(keyword, 'i') }).first().click();
-    await this.page.waitForURL(URL_PATTERNS.jobDetails);
+    await this.waitForPage(URL_PATTERNS.jobDetails);
   }
 
   async goBack(): Promise<void> {
