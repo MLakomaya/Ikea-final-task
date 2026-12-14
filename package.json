@@ -1,0 +1,23 @@
+{
+  "name": "ikea-final-task",
+  "version": "1.0.0",
+  "description": "Final task for AI QA Engineer Bootcamp",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MLakomaya/Ikea-final-task.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MLakomaya/Ikea-final-task/issues"
+  },
+  "homepage": "https://github.com/MLakomaya/Ikea-final-task#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
