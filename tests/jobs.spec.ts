@@ -1,5 +1,6 @@
+import { faker } from '@faker-js/faker';
 import { test, expect } from '../fixtures';
-import { JOB_SEARCH } from '../constants';
+import { JOB_ALERT, JOB_SEARCH, TEST_EMAIL_DOMAIN } from '../constants';
 
 test.describe('IKEA Jobs', () => {
   test.beforeEach(async ({ homePage, careersPage, jobsHomePage }) => {
@@ -36,6 +37,22 @@ test.describe('IKEA Jobs', () => {
       await jobDetailsPage.header.openSavedJobs();
       await expect(jobDetailsPage.header.savedJobTitles).toHaveCount(1);
       await expect(jobDetailsPage.header.savedJobTitles.first()).toContainText(keyword, { ignoreCase: true });
+    });
+  });
+    test('user can subscribe to job alerts', async ({ jobsHomePage }) => {
+    const email = faker.internet.email({ provider: TEST_EMAIL_DOMAIN });
+
+    await test.step('Enter a generated email', async () => {
+      await jobsHomePage.enterSubscriptionEmail(email);
+    });
+
+    await test.step('Select a category and location, then add the job alert', async () => {
+      await jobsHomePage.addJobAlert(JOB_ALERT.category, JOB_ALERT.location);
+    });
+
+    await test.step('Sign up and check the confirmation message', async () => {
+      await jobsHomePage.signUp();
+      await expect(jobsHomePage.subscriptionSuccessMessage).toBeVisible();
     });
   });
 });
