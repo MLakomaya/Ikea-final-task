@@ -19,12 +19,14 @@ export const JOB_ALERT = {
   },
   successMessage: "Your subscription was submitted successfully.",
 };
+
 // example.com is reserved for testing: generated emails never reach a real inbox
 export const TEST_EMAIL_DOMAIN = "example.com";
 
 export const PRODUCT_SEARCH = {
   storePath: "/gb/en/",
   productName: "BILLY",
+  topResultsToCheck: 3,
   unknownTerm: "qwxzzyqq",
   noResultsMessage: "There are no results for",
 };

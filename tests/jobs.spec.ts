@@ -8,6 +8,7 @@ test.describe('IKEA Jobs', () => {
     await homePage.acceptCookies();
     await homePage.goToJobs();
     await careersPage.exploreAvailableJobs();
+    // Required, not only to close the banner: the Save buttons are shown only after cookies are accepted
     await jobsHomePage.acceptCookies();
   });
 

@@ -1,22 +1,22 @@
-import { Locator, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
 import { BasePage } from './BasePage';
-import { PRODUCT_SEARCH, URL_PATTERNS } from '../constants';
+import { StoreHeaderComponent } from './components/StoreHeaderComponent';
+import { PRODUCT_SEARCH } from '../constants';
 
 export class StoreHomePage extends BasePage {
-  readonly searchInput: Locator;
+  readonly header: StoreHeaderComponent;
 
   constructor(page: Page) {
     super(page);
-    this.searchInput = page.getByRole('combobox', { name: /Search/ });
+    this.header = new StoreHeaderComponent(page);
   }
 
   async open(): Promise<void> {
+    // REVIEW #9 Stability (AI): the generated code had no cookie banner handling. The UK store shows
+    // "You are in control of your own cookies" (Accept all / Reject all) a moment after loading, and
+    // whether it appears depends on region and consent state, so it can cover elements and fail tests.
+    // FIXED: register a handler that accepts the banner whenever it appears, and does nothing if it never does.
+    await this.acceptCookiesWhenShown();
     await this.page.goto(PRODUCT_SEARCH.storePath);
-  }
-
-  async searchFor(term: string): Promise<void> {
-    await this.searchInput.fill(term);
-    await this.searchInput.press('Enter');
-    await this.waitForPage(URL_PATTERNS.productSearchResults);
   }
 }
