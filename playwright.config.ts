@@ -1,20 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: true,   /* E2E flow against a live public site (2 domains, ~5 page loads) needs more than the 30s default */
+  fullyParallel: true,
+  /* E2E flow against a live public site (2 domains, ~5 page loads) needs more than the 30s default */
   timeout: 60_000,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
@@ -29,8 +22,14 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'https://www.ikea.com',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    /* Keep a trace only for failed tests; works locally too, where retries are 0. See https://playwright.dev/docs/trace-viewer
+    screenshots: false drops the screencast images: on Windows the antivirus scanner locks them while Playwright
+    deletes them (EBUSY). DOM snapshots, actions, network and console logs are still recorded. */
+    trace: { mode: 'retain-on-failure', screenshots: false },
+
+    /* Fail a single stuck action or navigation quickly, instead of waiting for the whole 60s test timeout */
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
   },
 
   /* Configure projects for major browsers */
@@ -49,32 +48,5 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
   ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });

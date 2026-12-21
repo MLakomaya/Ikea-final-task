@@ -22,9 +22,11 @@ export abstract class BasePage {
 
   // For pages where the cookie banner may or may not appear (depends on region, consent state, timing).
   // Playwright clicks "Accept" automatically whenever the banner shows up before an action or assertion.
-  async acceptCookiesWhenShown(): Promise<void> {
-    await this.page.addLocatorHandler(this.acceptCookiesButton, async () => {
-      await this.acceptCookiesButton.click();
+  // The handler stays active for the whole test, also after navigating to another site, so pass a scoped
+  // button when a later site has its own banner that the test must accept explicitly.
+  async acceptCookiesWhenShown(acceptButton: Locator = this.acceptCookiesButton): Promise<void> {
+    await this.page.addLocatorHandler(acceptButton, async () => {
+      await acceptButton.click();
     });
   }
 

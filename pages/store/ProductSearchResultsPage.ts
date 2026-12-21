@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { URL_PATTERNS } from '../constants';
+import { BasePage } from '../BasePage';
+import { STORE_URL_PATTERNS } from '../../config/routes';
 
 export class ProductSearchResultsPage extends BasePage {
   readonly resultsHeading: Locator;
@@ -18,6 +18,6 @@ export class ProductSearchResultsPage extends BasePage {
     // REVIEW #5 Locators (AI): each card has two links (image and name), both to the same product page;
     // the generated code took .first() without saying so. FIXED: comment added (the image link is used).
     await this.productCards.first().getByRole('link').first().click();
-    await this.waitForPage(URL_PATTERNS.productPage);
+    await this.waitForPage(STORE_URL_PATTERNS.productPage);
   }
 }

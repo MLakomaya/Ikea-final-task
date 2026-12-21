@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BasePage } from '../BasePage';
 import { StoreHeaderComponent } from './components/StoreHeaderComponent';
-import { PRODUCT_SEARCH } from '../constants';
+import { STORE_ROUTES } from '../../config/routes';
 
 export class StoreHomePage extends BasePage {
   readonly header: StoreHeaderComponent;
@@ -17,6 +17,6 @@ export class StoreHomePage extends BasePage {
     // whether it appears depends on region and consent state, so it can cover elements and fail tests.
     // FIXED: register a handler that accepts the banner whenever it appears, and does nothing if it never does.
     await this.acceptCookiesWhenShown();
-    await this.page.goto(PRODUCT_SEARCH.storePath);
+    await this.page.goto(STORE_ROUTES.home, { waitUntil: 'domcontentloaded' });
   }
 }

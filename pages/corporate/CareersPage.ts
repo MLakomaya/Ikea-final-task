@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { URL_PATTERNS } from '../constants';
+import { BasePage } from '../BasePage';
+import { JOBS_URL_PATTERNS } from '../../config/routes';
 
 export class CareersPage extends BasePage {
   readonly exploreJobsLink: Locator;
@@ -12,6 +12,6 @@ export class CareersPage extends BasePage {
 
   async exploreAvailableJobs(): Promise<void> {
     await this.exploreJobsLink.click();
-    await this.waitForPage(URL_PATTERNS.jobsSite);
+    await this.waitForPage(JOBS_URL_PATTERNS.site);
   }
 }

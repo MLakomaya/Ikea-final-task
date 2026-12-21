@@ -1,8 +1,8 @@
 // Scenario 3: AI-generated test (original version: commit 9d43b1e), reviewed and fixed.
 // Review comments are marked "REVIEW #<point>"; "(me)" = my own review, "(AI)" = AI review.
 // Full comparison of both reviews: REVIEW.md
-import { test, expect } from '../fixtures';
-import { PRODUCT_SEARCH } from '../constants';
+import { test, expect } from '../../fixtures';
+import { PRODUCT_SEARCH } from '../../test-data/products';
 
 test.describe('Product search', () => {
   test.beforeEach(async ({ storeHomePage }) => {
@@ -18,7 +18,9 @@ test.describe('Product search', () => {
 
     await test.step('Check the top results match the search term', async () => {
       // The heading only proves the site echoes the search term back ('149 items for "billy"')
-      await expect(productSearchResultsPage.resultsHeading).toContainText(PRODUCT_SEARCH.productName, { ignoreCase: true });
+      await expect(productSearchResultsPage.resultsHeading).toContainText(PRODUCT_SEARCH.productName, {
+        ignoreCase: true,
+      });
 
       // REVIEW #6 Assertions (AI): the generated code ran toBeVisible() and then toContainText() on the same
       // card; toContainText() already waits for the element, so toBeVisible() was redundant. It also checked
@@ -31,7 +33,11 @@ test.describe('Product search', () => {
 
   // REVIEW #7 DRY (AI): this test repeats the search step of the test above.
   // KEPT on purpose: each test must be able to run on its own, so it cannot rely on another test's state.
-  test('user can open a product from search results', async ({ storeHomePage, productSearchResultsPage, productPage }) => {
+  test('user can open a product from search results', async ({
+    storeHomePage,
+    productSearchResultsPage,
+    productPage,
+  }) => {
     await test.step('Search for a product by name', async () => {
       await storeHomePage.header.searchFor(PRODUCT_SEARCH.productName);
     });
@@ -42,7 +48,10 @@ test.describe('Product search', () => {
     });
   });
 
-  test('user sees a no-results message for an unknown search term', async ({ storeHomePage, productSearchResultsPage }) => {
+  test('user sees a no-results message for an unknown search term', async ({
+    storeHomePage,
+    productSearchResultsPage,
+  }) => {
     await test.step('Search for a term that matches nothing', async () => {
       await storeHomePage.header.searchFor(PRODUCT_SEARCH.unknownTerm);
     });
