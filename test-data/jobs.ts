@@ -1,0 +1,16 @@
+export const JOB_SEARCH = {
+  primaryKeyword: 'Manager',
+  fallbackKeyword: 'Designer',
+};
+
+export const JOB_ALERT = {
+  category: 'Business Development',
+  location: {
+    searchText: 'Warsaw',
+    suggestion: 'Warsaw, Mazovia',
+  },
+  successMessage: 'Your subscription was submitted successfully.',
+};
+
+// example.com is reserved for testing: generated emails never reach a real inbox
+export const TEST_EMAIL_DOMAIN = 'example.com';
